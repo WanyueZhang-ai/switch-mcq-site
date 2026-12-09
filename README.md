@@ -22,7 +22,7 @@ GitHub Pages 入口会跳转到实际运行的网页，以支持跨设备保存�
 
 - 大类别使用原始字段 `task_family`，子类使用 `target_form`。
 - 官方 Ground Truth 取自 SWITCH 的 [恢复答案文件](https://huggingface.co/datasets/BAAI-Agents/SWITCH/tree/main/restored_answers/mcq_public_test_1500_20260829)，按 MCQ ID 对齐并显示单选或多选标签及对应选项。页面校验 1,500 条答案与选项一致；官方清单标记其中 186 条待复核。
-- 评分范围 0–100，支持小数；备注最多 2,000 字。分数变更或备注失焦时自动保存。
+- 评分范围 0–5（含边界值），支持小数；备注最多 2,000 字。分数变更或备注失焦时自动保存。
 - 筛选统计基于当前筛选结果；导出 CSV 包含全部记录的官方答案、评分和备注。
 - 并发编辑采用最后写入生效。
 
