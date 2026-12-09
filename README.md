@@ -1,6 +1,6 @@
 # SWITCH MCQ 标注台
 
-展示 [BAAI-Agents/SWITCH](https://huggingface.co/datasets/BAAI-Agents/SWITCH) 的 1,500 条公开 MCQ。JSONL 和媒体由网站服务端从 Hugging Face 数据集读取；评分和备注保存在 Sites D1 数据库。
+在同一网页切换查看 [SWITCH-full](https://huggingface.co/datasets/BAAI-Agents/SWITCH) 的 1,500 条公开 MCQ 与 [SWITCH-Basic v1 公开子集](https://huggingface.co/datasets/BAAI-Agents/SWITCH-Basic-v1-open) 的 1,105 条 MCQ。媒体由网站服务端从 Hugging Face 数据集读取；评分和备注保存在 Sites D1 数据库，不同数据集使用独立记录 ID。
 
 ## 在线入口
 
@@ -20,10 +20,11 @@ GitHub Pages 入口会跳转到实际运行的网页，以支持跨设备保存�
 
 ## 数据与功能
 
-- 大类别使用原始字段 `task_family`，子类使用 `target_form`。
+- SWITCH-full 的大类别使用原始字段 `task_family`，子类使用 `target_form`；SWITCH-Basic 的大类别是任务目录，子类是输入输出形式（如 `img2txt`）。
+- SWITCH-Basic 的题目、选项和官方答案来自 19 个任务目录的 `vqa.json`。`data/basic.jsonl` 是公开标注的规范化快照；可运行 `node scripts/update-basic-data.mjs` 刷新。
 - 官方 Ground Truth 取自 SWITCH 的 [恢复答案文件](https://huggingface.co/datasets/BAAI-Agents/SWITCH/tree/main/restored_answers/mcq_public_test_1500_20260829)，按 MCQ ID 对齐并显示单选或多选标签及对应选项。页面校验 1,500 条答案与选项一致；官方清单标记其中 186 条待复核。
 - 评分范围 0–5（含边界值），支持小数；备注最多 2,000 字。分数变更或备注失焦时自动保存。
-- 筛选统计基于当前筛选结果；导出 CSV 包含全部记录的官方答案、评分和备注。
+- 筛选统计基于当前数据集的筛选结果；导出 CSV 包含所选数据集的全部记录、官方答案、评分和备注。
 - 并发编辑采用最后写入生效。
 
 ## 部署
